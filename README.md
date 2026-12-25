@@ -20,7 +20,7 @@ Framingham Heart Study dataset from Kaggle (`framingham.csv`, not included): 4,2
 9. Default vs class-weighted vs SMOTE (training data only)
 10. 5-fold cross-validation
 
-![Methodology](figures/methodology_flow.jpeg)
+![Methodology](methodology_flow.jpeg)
 
 ## Results
 
@@ -45,9 +45,9 @@ Odds ratios for age, cigsPerDay and sysBP are per one unit.
 
 Rebalancing raised sensitivity from 5.4% to 70.3%, at the cost of accuracy, specificity and precision. AUC stayed essentially unchanged, so the gain comes from a shifted operating point rather than better discrimination.
 
-![ROC curve](figures/roc_curve.png)
-![Confusion matrices](figures/confusion_matrices_imbalance.png)
-![Strategy comparison](figures/imbalance_comparison.png)
+![ROC curve](roc_curve.png)
+![Confusion matrices](confusion_matrices_imbalance.png)
+![Strategy comparison](imbalance_comparison.png)
 
 ### 5-fold cross-validation (default model)
 | Metric | Mean | SD |
@@ -67,8 +67,8 @@ Rebalancing raised sensitivity from 5.4% to 70.3%, at the cost of accuracy, spec
 
 ## Repository structure
 ```
-R/FinalScriptCDA.R   full analysis script
-figures/       figures from the paper
+FinalScriptCDA.R   full analysis script
+*.png, *.jpeg       figures from the paper
 ```
 
 ## Reproducing
@@ -77,7 +77,7 @@ Download `framingham.csv` from Kaggle into the repository root, then run:
 ```r
 install.packages(c("tidyverse", "car", "ResourceSelection", "pROC", "caret",
                    "broom", "themis", "recipes", "gridExtra", "reshape2"))
-source("R/FinalScriptCDA.R", echo = TRUE, max.deparse.length = Inf)
+source("FinalScriptCDA.R", echo = TRUE, max.deparse.length = Inf)
 ```
 
 The script uses `set.seed(42)`. Results may vary slightly across R and package versions.
